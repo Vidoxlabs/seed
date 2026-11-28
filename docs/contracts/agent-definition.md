@@ -178,7 +178,7 @@ runnable outside tests.
   `null`, and supplies the `ownerConfirmation` fact when the person finishes review.
 - **Autonomy policy.** Owns levels, overrides, and structured standing rules, keyed by the
   policy id the definition references, and supplies the `autonomyPolicy` fact bound to that id.
-  It never widens `toolScope`.
+  It never widens `toolScope`. The record now exists: [autonomy-policy](autonomy-policy.md).
 - **Model routes.** Supplies the `modelRoute` fact for one of the definition's routes, by kind
   and label. Keys stay in the credential store, never in a record.
 - **Question record.** Names the agent with `agentReference`.
@@ -203,3 +203,5 @@ runnable outside tests.
   `isExecutableAgent`, `agentReference`, `agentAuthority`, `serializeAgentRecord`,
   `AgentDefinitionError`, `AgentNotRunnableError`, and the frozen enums above (CAP-20, seed#10).
   Additive; no existing export changed.
+- `0.12.0` names the autonomy policy contract as the owner of the `autonomyPolicy` fact this
+  record's readiness wants (CAP-21, seed#11). The definition's own surface is unchanged.

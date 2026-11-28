@@ -1,6 +1,6 @@
 /** Seed contract modules. The harness runtime is staged; these contracts are the floor. */
 
-export const VERSION = '0.11.0';
+export const VERSION = '0.12.0';
 
 export * from './tool-id.mjs';
 export * from './schema.mjs';
@@ -12,6 +12,7 @@ export * from './registry-documents.mjs';
 export * from './model-alias.mjs';
 export * from './model-profile.mjs';
 export * from './agent-definition.mjs';
+export * from './autonomy-policy.mjs';
 
 /** Print the contract surface and claim labels for a quick human read. */
 const about = () => `
@@ -31,6 +32,8 @@ Contracts (implemented):
   agents     checkAgentTemplate, agentTemplate, checkAgentDefinition, agentDefinition,
              agentReadiness, executableAgent, isExecutableAgent, agentReference,
              agentAuthority, serializeAgentRecord (templates never run)
+  autonomy   checkAutonomyPolicy, autonomyPolicy, decide, serializeAutonomyPolicy
+             (no default level; a run without a policy denies every non-read)
 
 Runtime services (specified, not shipped): local inference endpoint (stage 2),
 durable run store, tool registry, owner gate (stage 3). See docs/roadmap.md.

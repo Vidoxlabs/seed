@@ -13,6 +13,7 @@ Earlier release history (0.2.0 through 0.8.0) lives in the Changes sections of d
 - Recorded owner decisions for the bloom doctor probe slice, now landed in bloom (CAP-16, seed#6).
 - End-to-end harness exercise that composes the registry, admission, provider, run record, receipt, lease and resume contracts in one run (CAP-12, seed#7).
 - Agent template and agent definition contract (`docs/contracts/agent-definition.md`) and validator (`src/agent-definition.mjs`) with three validation states, typed readiness reasons, and reference and authority views; contingency-supported under ADR-0001 with its evidence records in `docs/evidence/` (CAP-20, seed#10).
+- Autonomy policy record and decision function (`docs/contracts/autonomy-policy.md`, `src/autonomy-policy.mjs`): a required level 1 to 5 with no default anywhere, per-class overrides, standing rules that match one exact action and scope, a spend budget, and the design brief's action-class table; a missing policy denies every non-read (CAP-21, seed#11).
 
 ### Changed
 
