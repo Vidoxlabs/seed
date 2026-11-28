@@ -33,5 +33,6 @@ How the staged roadmap maps to the family capability ledger (`docs/capabilities/
 | 5 | CAP-14 | Golden acceptance tasks and deterministic evaluators (`CAP-14`, led by `bloom`), with `CAP-14.1` providing scripted and function model test doubles in `seed` |
 | 6 | [CAP-17](capabilities/CAP-17-sandbox-scopes.md) | Per-run sandbox scopes and default-off shell policy |
 | 1 | [CAP-20](capabilities/CAP-20-agent-definition.md) | User-created agent templates and definitions, typed readiness reasons, and the narrow references later setup, autonomy policy, model route, and question records build on ([agent-definition](contracts/agent-definition.md), `CAP-20.1` `implemented`) |
+| 1 | [CAP-21](capabilities/CAP-21-autonomy-policy.md) | The autonomy policy record: a required level 1 to 5 with no default anywhere, per-class overrides, standing rules that match one exact action and scope, a spend budget, and the decision function that gates every action ([autonomy-policy](contracts/autonomy-policy.md), `CAP-21.1` `implemented`) |
 
 Stage 1 provides the implemented floor referenced across capabilities, and [CAP-16](capabilities/CAP-16-provider-conformance-model-profiles.md) extends [provider.md](contracts/provider.md) with offline conformance fixtures and model profiles alongside Stage 2.

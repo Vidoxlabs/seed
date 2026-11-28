@@ -457,6 +457,35 @@
       ],
       "decision": null,
       "updated": "2026-11-28"
+    },
+    {
+      "id": "CAP-21",
+      "role": "lead",
+      "status": "landed",
+      "claim": "implemented",
+      "spec": "docs/capabilities/CAP-21-autonomy-policy.md",
+      "slices": [
+        {
+          "id": "CAP-21.1",
+          "title": "The autonomy policy record: level, per-class overrides, standing rules, spend budget, and the decision function",
+          "milestone": "M3",
+          "status": "landed"
+        }
+      ],
+      "toolIds": [],
+      "contracts": [
+        "docs/contracts/autonomy-policy.md"
+      ],
+      "tests": [
+        "test/autonomy-policy.test.mjs"
+      ],
+      "prs": [
+        "seed#11"
+      ],
+      "commits": [],
+      "adr": [],
+      "decision": null,
+      "updated": "2026-11-28"
     }
   ]
 }
