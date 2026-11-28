@@ -32,5 +32,6 @@ How the staged roadmap maps to the family capability ledger (`docs/capabilities/
 | 3.3 | [CAP-06](capabilities/CAP-06-tool-call-approval-decisions.md), CAP-07 | Digest-bound owner-gate decision record (`CAP-06.1` at `M3`), including plan-digest binding folded from `CAP-07` (`aestivation`), plus deferred pause/resume and runtime gate wiring (`CAP-06.2` to `CAP-06.4` at `M4`) |
 | 5 | CAP-14 | Golden acceptance tasks and deterministic evaluators (`CAP-14`, led by `bloom`), with `CAP-14.1` providing scripted and function model test doubles in `seed` |
 | 6 | [CAP-17](capabilities/CAP-17-sandbox-scopes.md) | Per-run sandbox scopes and default-off shell policy |
+| 1 | [CAP-20](capabilities/CAP-20-agent-definition.md) | User-created agent templates and definitions, typed readiness reasons, and the narrow references later setup, autonomy policy, model route, and question records build on ([agent-definition](contracts/agent-definition.md), `CAP-20.1` `implemented`) |
 
 Stage 1 provides the implemented floor referenced across capabilities, and [CAP-16](capabilities/CAP-16-provider-conformance-model-profiles.md) extends [provider.md](contracts/provider.md) with offline conformance fixtures and model profiles alongside Stage 2.

@@ -7,8 +7,8 @@
 - Horizon: `next`
 - Milestone: `M3`
 - CLI phase: none
-- Status: `proposed`
-- Claim: `planned`
+- Status: `in-progress`
+- Claim: `specified`
 - Depends on: none
 - Research: contingency-supported (see [ADR-0001](../adr/0001-contingency-evidence-for-the-first-agent-definition-slice.md))
 
@@ -119,7 +119,7 @@ None defined by this capability.
 
 ## Slices
 
-- `CAP-20.1` (`seed`, milestone `M3`, status `proposed`): Agent template and agent definition records, the three validation states, typed readiness reasons, and the reference and authority views in `seed`.
+- `CAP-20.1` (`seed`, milestone `M3`, status `landed`): Agent template and agent definition records, the three validation states, typed readiness reasons, and the reference and authority views in `seed`.
 - `CAP-20.2` (`bloom`, milestone `M3`, status `proposed`): bloom reads agent definitions through seed and refuses to start an agent that is not runnable, showing the typed reasons.
 
 ## Non-goals
@@ -145,8 +145,11 @@ None defined by this capability.
 
 ## Evidence
 
-- None yet. `CAP-20.1` evidence lands with its implementation.
+- `CAP-20.1` is contingency-supported, not corpus-supported. The research route was attempted first and returned no evidence (`research verify` exit 1, `missing-registry`; `plan seed`, `queue`, and `for CAP-20.1` exit 2, "no corpus"); the output is in `docs/evidence/cap-20-1-contingency.json`, with thirteen `CE-` records under ADR-0001. Each record's independent challenge is pending.
+- `CAP-20.1` is exercised by fifteen cases in `test/agent-definition.test.mjs`: one per acceptance test above and the export surface, committed failing (as `todo`) before `src/agent-definition.mjs` existed, plus a single-read check added with the implementation; and by four cases in `test/contingency-evidence.test.mjs` that hold the evidence records' shape and check that each named falsification test exists.
 
 ## Changes
 
+- `2026-11-28`: Ship the agent template and agent definition contract and validator in seed 0.11.0, and mark `CAP-20.1` landed, contingency-supported (CAP-20, seed#10).
+- `2026-11-28`: Record the bounded contingency evidence procedure (ADR-0001) and the `CE-` evidence records (CAP-20, seed#10).
 - `2026-11-28`: Initial capability specification registered with `CAP-20.1` and `CAP-20.2` proposed (CAP-20, seed#10).

@@ -44,6 +44,7 @@ inspectable foundation:
 | `src/registry-documents.mjs` | Check agents and tools documents the caller already parsed: name a document not supplied, and report an agent that names an unknown tool |
 | `src/provider.mjs` | Validate provider adapters and normalize generation results |
 | `src/model-alias.mjs` | Resolve the alias a caller asks for to a backend model name from a table the caller holds, keeping the two names distinct and labeling deprecated aliases without swapping them |
+| `src/agent-definition.mjs` | Validate user-created agent templates and definitions: templates never run, an incomplete configuration is savable and names why it is not runnable, and persona text never grants authority |
 
 `npm install && npm test` verifies all of it. There are no runtime dependencies.
 
@@ -52,6 +53,7 @@ inspectable foundation:
 - [Run model](docs/contracts/run-model.md): objectives, attempts, intents, receipts
 - [Tool identity](docs/contracts/tool-id.md): the neutral ID grammar and registry fields
 - [Provider adapter](docs/contracts/provider.md): the `generate` contract, compatible with Bloom's team provider
+- [Agent definition](docs/contracts/agent-definition.md): user-created agent templates and definitions, readiness reasons, and the reference and authority views
 
 ## How seed and Bloom fit (`specified`)
 

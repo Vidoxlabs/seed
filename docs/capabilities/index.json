@@ -422,15 +422,15 @@
     {
       "id": "CAP-20",
       "role": "lead",
-      "status": "proposed",
-      "claim": "planned",
+      "status": "in-progress",
+      "claim": "specified",
       "spec": "docs/capabilities/CAP-20-agent-definition.md",
       "slices": [
         {
           "id": "CAP-20.1",
           "title": "Agent template and agent definition records, validation states, readiness reasons, and reference and authority views",
           "milestone": "M3",
-          "status": "proposed"
+          "status": "landed"
         },
         {
           "id": "CAP-20.2",
@@ -440,8 +440,14 @@
         }
       ],
       "toolIds": [],
-      "contracts": [],
-      "tests": [],
+      "contracts": [
+        "docs/contracts/agent-definition.md",
+        "docs/contracts/tool-id.md"
+      ],
+      "tests": [
+        "test/agent-definition.test.mjs",
+        "test/contingency-evidence.test.mjs"
+      ],
       "prs": [
         "seed#10"
       ],

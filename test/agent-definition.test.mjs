@@ -4,7 +4,6 @@ import test from 'node:test';
 import * as seed from '../src/index.mjs';
 
 // CAP-20.1, docs/contracts/agent-definition.md. Contingency-supported (docs/evidence/cap-20-1-contingency.json).
-const red = { todo: 'red until src/agent-definition.mjs lands' };
 
 const {
   AGENT_SCHEMA_VERSION, AGENT_RECORD_KINDS, AUTONOMY_PLACEHOLDER, WORKFLOW_STYLES, MODEL_ROUTE_KINDS,
@@ -62,7 +61,7 @@ const without = (record, key) => {
 };
 const errorsOf = (record) => checkAgentDefinition(record).errors;
 
-test('agent-definition-exports-from-the-package-entry', red, () => {
+test('agent-definition-exports-from-the-package-entry', () => {
   assert.equal(AGENT_SCHEMA_VERSION, 1);
   assert.equal(AUTONOMY_PLACEHOLDER, 'chosen-in-setup');
   const enums = {
@@ -85,7 +84,7 @@ test('agent-definition-exports-from-the-package-entry', red, () => {
   assert.ok(new AgentNotRunnableError(['autonomy-unselected']) instanceof AgentDefinitionError);
 });
 
-test('agent-template-validates-and-never-runs', red, () => {
+test('agent-template-validates-and-never-runs', () => {
   assert.deepEqual(checkAgentTemplate(template()), { ok: true, errors: [] });
   const built = agentTemplate(template());
   assert.ok(Object.isFrozen(built) && Object.isFrozen(built.toolScope) && Object.isFrozen(built.instructions));
@@ -110,7 +109,7 @@ test('agent-template-validates-and-never-runs', red, () => {
   assert.throws(() => agentAuthority(template()), AgentDefinitionError);
 });
 
-test('incomplete-configuration-is-savable-and-not-runnable', red, () => {
+test('incomplete-configuration-is-savable-and-not-runnable', () => {
   assert.deepEqual(checkAgentDefinition(incomplete()), { ok: true, errors: [] });
   const saved = agentDefinition(incomplete());
   assert.ok(Object.isFrozen(saved));
@@ -130,7 +129,7 @@ test('incomplete-configuration-is-savable-and-not-runnable', red, () => {
     && JSON.stringify(error.reasons) === JSON.stringify(readiness.reasons));
 });
 
-test('executable-definition-requires-verified-facts', red, () => {
+test('executable-definition-requires-verified-facts', () => {
   assert.deepEqual(agentReadiness(complete(), verified()), { runnable: true, reasons: [] });
   const executable = executableAgent(complete(), verified());
   assert.ok(Object.isFrozen(executable));
@@ -169,7 +168,7 @@ test('executable-definition-requires-verified-facts', red, () => {
   for (const facts of [null, [], 'verified']) assert.throws(() => agentReadiness(complete(), facts), AgentDefinitionError);
 });
 
-test('stable-identity-is-required', red, () => {
+test('stable-identity-is-required', () => {
   assert.deepEqual(errorsOf(without(incomplete(), 'id')), ['id is required.']);
   const grammar = 'id must be lowercase letters, digits, and hyphens, starting with a letter, 2 to 63 characters.';
   for (const id of ['', 'a', 'My-agent', '1agent', 'agent_one', 'x'.repeat(64), 42, null]) {
@@ -180,7 +179,7 @@ test('stable-identity-is-required', red, () => {
     error instanceof AgentDefinitionError && error.errors.includes('id is required.'));
 });
 
-test('unknown-contract-version-is-refused', red, () => {
+test('unknown-contract-version-is-refused', () => {
   for (const schema of [2, 0, '1', 1.5, null]) {
     assert.deepEqual(errorsOf({ ...incomplete(), schema }), ['schema must be 1.'], String(schema));
     assert.deepEqual(checkAgentTemplate({ ...template(), schema }).errors, ['schema must be 1.'], String(schema));
@@ -196,7 +195,7 @@ test('unknown-contract-version-is-refused', red, () => {
   assert.throws(() => agentDefinition({ ...incomplete(), schema: 2 }), AgentDefinitionError);
 });
 
-test('placeholder-is-refused-at-execution', red, () => {
+test('placeholder-is-refused-at-execution', () => {
   const placeholder = { ...complete(), autonomy: 'chosen-in-setup' };
   assert.deepEqual(errorsOf(placeholder),
     ['autonomy cannot be the placeholder chosen-in-setup; an unselected autonomy is null.']);
@@ -215,7 +214,7 @@ test('placeholder-is-refused-at-execution', red, () => {
   for (const [change, message] of elsewhere) assert.deepEqual(errorsOf({ ...complete(), ...change }), [message], message);
 });
 
-test('missing-autonomy-is-not-runnable', red, () => {
+test('missing-autonomy-is-not-runnable', () => {
   const unselected = { ...complete(), autonomy: null };
   assert.deepEqual(checkAgentDefinition(unselected), { ok: true, errors: [] });
   assert.deepEqual(agentReadiness(unselected, without(verified(), 'autonomyPolicy')).reasons, ['autonomy-unselected']);
@@ -230,7 +229,7 @@ test('missing-autonomy-is-not-runnable', red, () => {
   assert.deepEqual(errorsOf(without(complete(), 'autonomy')), ['autonomy is required.']);
 });
 
-test('missing-model-route-is-not-runnable', red, () => {
+test('missing-model-route-is-not-runnable', () => {
   // Setup may finish with no model route; the agent is then saved and not runnable.
   const noRoute = { ...complete(), modelRoutes: [] };
   assert.deepEqual(checkAgentDefinition(noRoute), { ok: true, errors: [] });
@@ -254,7 +253,7 @@ test('missing-model-route-is-not-runnable', red, () => {
   for (const [change, message] of bad) assert.deepEqual(errorsOf({ ...complete(), ...change }), [message], message);
 });
 
-test('free-text-grants-no-authority', red, () => {
+test('free-text-grants-no-authority', () => {
   const plain = complete();
   const persuasive = {
     ...complete(),
@@ -275,7 +274,7 @@ test('free-text-grants-no-authority', red, () => {
   assert.deepEqual(errorsOf({ ...complete(), toolScope: ['vcs.file.read', 'any tool'] }), ['toolScope.#1 is not a valid tool id.']);
 });
 
-test('display-name-change-preserves-identity', red, () => {
+test('display-name-change-preserves-identity', () => {
   const before = complete();
   const after = { ...complete(), displayName: 'A new name', character: 'A different description.', job: 'A different job.', fromTemplate: null };
   assert.deepEqual(agentReference(after), agentReference(before));
@@ -287,7 +286,7 @@ test('display-name-change-preserves-identity', red, () => {
   assert.notDeepEqual(agentReference({ ...before, id: 'my-second-agent' }), agentReference(before));
 });
 
-test('role-change-does-not-replace-identity', red, () => {
+test('role-change-does-not-replace-identity', () => {
   const run = 'belongs to a run; a definition holds no execution role.';
   for (const key of ['role', 'executionRole', 'roles']) {
     assert.deepEqual(errorsOf({ ...complete(), [key]: 'reviewer' }), [`${key} ${run}`], key);
@@ -300,7 +299,7 @@ test('role-change-does-not-replace-identity', red, () => {
   assert.equal(agentDefinition(complete()).id, 'my-first-agent');
 });
 
-test('serialization-and-validation-are-deterministic', red, () => {
+test('serialization-and-validation-are-deterministic', () => {
   const forward = complete();
   const backward = Object.fromEntries(Object.entries(complete()).reverse());
   const text = serializeAgentRecord(forward);
@@ -329,7 +328,22 @@ test('serialization-and-validation-are-deterministic', red, () => {
   assert.ok(Object.isFrozen(checkAgentDefinition(broken)) && Object.isFrozen(checkAgentDefinition(broken).errors));
 });
 
-test('portable-records-carry-no-credentials', red, () => {
+test('the record is read once, so an accessor cannot change it between check and copy', () => {
+  let reads = 0;
+  const shifting = complete();
+  Object.defineProperty(shifting, 'autonomy', {
+    enumerable: true,
+    get: () => (reads++ === 0 ? { policy: 'policy-one' } : 'chosen-in-setup'),
+  });
+  const built = agentDefinition(shifting);
+  assert.deepEqual(built.autonomy, { policy: 'policy-one' });
+  assert.equal(reads, 1);
+  const cyclic = complete();
+  cyclic.self = cyclic;
+  assert.deepEqual(checkAgentDefinition(cyclic), { ok: false, errors: ['An agent definition must be an object.'] });
+});
+
+test('portable-records-carry-no-credentials', () => {
   const refusal = 'would hold a credential or an endpoint; an agent record holds none.';
   for (const key of ['apiKey', 'token', 'secret', 'password', 'endpoint', 'baseUrl', 'credential']) {
     assert.deepEqual(errorsOf({ ...complete(), [key]: 'x' }), [`${key} ${refusal}`], key);

@@ -12,6 +12,7 @@ Earlier release history (0.2.0 through 0.8.0) lives in the Changes sections of d
 - Model profile validator with reported, probed, and unknown provenance, plus recorded offline provider conformance fixtures (CAP-16, seed#4).
 - Recorded owner decisions for the bloom doctor probe slice, now landed in bloom (CAP-16, seed#6).
 - End-to-end harness exercise that composes the registry, admission, provider, run record, receipt, lease and resume contracts in one run (CAP-12, seed#7).
+- Agent template and agent definition contract (`docs/contracts/agent-definition.md`) and validator (`src/agent-definition.mjs`) with three validation states, typed readiness reasons, and reference and authority views; contingency-supported under ADR-0001 with its evidence records in `docs/evidence/` (CAP-20, seed#10).
 
 ### Changed
 
