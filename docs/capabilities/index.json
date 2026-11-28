@@ -418,6 +418,45 @@
       "adr": [],
       "decision": null,
       "updated": "2026-11-23"
+    },
+    {
+      "id": "CAP-20",
+      "role": "lead",
+      "status": "in-progress",
+      "claim": "specified",
+      "spec": "docs/capabilities/CAP-20-agent-definition.md",
+      "slices": [
+        {
+          "id": "CAP-20.1",
+          "title": "Agent template and agent definition records, validation states, readiness reasons, and reference and authority views",
+          "milestone": "M3",
+          "status": "landed"
+        },
+        {
+          "id": "CAP-20.2",
+          "title": "Bloom reads agent definitions through seed and refuses to start an agent that is not runnable",
+          "milestone": "M3",
+          "status": "proposed"
+        }
+      ],
+      "toolIds": [],
+      "contracts": [
+        "docs/contracts/agent-definition.md",
+        "docs/contracts/tool-id.md"
+      ],
+      "tests": [
+        "test/agent-definition.test.mjs",
+        "test/contingency-evidence.test.mjs"
+      ],
+      "prs": [
+        "seed#10"
+      ],
+      "commits": [],
+      "adr": [
+        "docs/adr/0001-contingency-evidence-for-the-first-agent-definition-slice.md"
+      ],
+      "decision": null,
+      "updated": "2026-11-28"
     }
   ]
 }
