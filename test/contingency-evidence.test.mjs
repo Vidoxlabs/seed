@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
@@ -53,4 +53,16 @@ test('contingency-records-are-complete', () => {
 test('contingency-records-never-take-a-corpus-id', () => {
   const raw = readFileSync(resolve(root, 'docs/evidence/cap-20-1-contingency.json'), 'utf8');
   assert.doesNotMatch(raw, /\b(?:RS|AX|RQ)-\d+/);
+});
+
+test('contingency-falsification-tests-exist', () => {
+  const names = new Set();
+  for (const file of readdirSync(resolve(root, 'test')).filter((name) => name.endsWith('.test.mjs'))) {
+    const source = readFileSync(resolve(root, 'test', file), 'utf8');
+    for (const match of source.matchAll(/^test\('([^']+)'/gm)) names.add(match[1]);
+  }
+  for (const record of evidence.records) {
+    const named = [...record.falsification, ...(record.holdingTests ?? [])].filter((name) => /^[a-z][a-z0-9 -]*$/.test(name));
+    for (const name of named) assert.ok(names.has(name), `${record.id} names a test that exists: ${name}`);
+  }
 });
