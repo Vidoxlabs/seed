@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "capability": "CAP-20.1",
+  "label": "contingency-supported",
+  "procedure": "docs/adr/0001-contingency-evidence-for-the-first-agent-definition-slice.md",
+  "expires": "The first of: CAP-20.1 implemented and independently verified; applicable corpus research available; 2026-12-27.",
+  "researchAttempt": {
+    "date": "2026-11-28",
+    "note": "The normal route was attempted first and returned no evidence. Output is quoted with the local corpus path removed.",
+    "runs": [
+      {
+        "command": "research verify",
+        "exit": 1,
+        "output": [
+          "notebooks 0  cards 0  axes 0  queue 0 (0 open)",
+          "FAIL  missing-registry  notebooks.json",
+          "1 failure(s)"
+        ]
+      },
+      {
+        "command": "research plan seed",
+        "exit": 2,
+        "output": [
+          "research: no corpus at <corpus> (missing-registry); this is not an empty corpus"
+        ]
+      },
+      {
+        "command": "research queue",
+        "exit": 2,
+        "output": [
+          "research: no corpus at <corpus> (missing-registry); this is not an empty corpus"
+        ]
+      },
+      {
+        "command": "research for CAP-20.1",
+        "exit": 2,
+        "output": [
+          "research: no corpus at <corpus> (missing-registry); this is not an empty corpus"
+        ]
+      },
+      {
+        "command": "research_plan (tool, repo seed, capability CAP-20)",
+        "exit": null,
+        "output": [
+          "error: no corpus at <corpus> (missing-registry); this is not an empty corpus"
+        ]
+      },
+      {
+        "command": "research_verify (tool)",
+        "exit": null,
+        "output": [
+          "ok: false; failures: missing-registry notebooks.json; notebooks 0, cards 0, axes 0, queue 0"
+        ]
+      }
+    ],
+    "raise": "Not recorded: no notebook is registered, so a gap has nowhere to be written."
+  },
+  "records": [
+    {
+      "id": "CE-0001",
+      "kind": "accepted-decision",
+      "claim": "No autonomy level is preselected anywhere, and an incomplete configuration is not an agent that is ready to run: making the setup choices is required before a first run and does not by itself make an agent runnable.",
+      "source": {
+        "title": "vivarium ADR-0003, First-run setup and no default autonomy (owner confirmation paragraph)",
+        "locator": "docs/adr/0003-first-run-setup-and-no-default-autonomy.md, \"Owner confirmation\" and Decision item 1",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#readiness",
+        "CAP-20.1"
+      ],
+      "integrity": {
+        "repository": "vivarium",
+        "commit": "f1978a31bc6de96f53d58b30d47c7ee21163575f",
+        "path": "docs/adr/0003-first-run-setup-and-no-default-autonomy.md",
+        "blob": "436d34c2b06fd30875d327d083c5fdd2ea6e358f"
+      },
+      "alternatives": [
+        "A default level changeable later (rejected in the ADR)",
+        "A default that adapts from early questions (rejected in the ADR)"
+      ],
+      "falsification": [
+        "missing-autonomy-is-not-runnable",
+        "incomplete-configuration-is-savable-and-not-runnable"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "The scoped confirmation text is on an open pull request branch of the umbrella; its main branch still shows an earlier Accepted status dated 2026-11-25. The exact step list is outside the confirmation, so treating workflow style as a required choice rests on the specified setup page, not on the confirmation."
+    },
+    {
+      "id": "CE-0002",
+      "kind": "accepted-decision",
+      "claim": "An agent definition holds model route kinds and labels, never a key, a token, or an endpoint; launch access has three routes: a subscription the person has, their own API key, and a model on their own machine.",
+      "source": {
+        "title": "vivarium ADR-0004, Model access routes",
+        "locator": "docs/adr/0004-model-access-routes.md, Decision, last bullet, and the owner confirmation paragraph",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#model-routes",
+        "docs/contracts/agent-definition.md#no-credentials"
+      ],
+      "integrity": {
+        "repository": "vivarium",
+        "commit": "f1978a31bc6de96f53d58b30d47c7ee21163575f",
+        "path": "docs/adr/0004-model-access-routes.md",
+        "blob": "805cbb38b2452caf7490b01ac8fa07a57e7afed5"
+      },
+      "alternatives": [
+        "A key or endpoint field on the route (rejected: the ADR forbids it)",
+        "Closed fields without a shape check (rejected: a key pasted into a label would pass)"
+      ],
+      "falsification": [
+        "portable-records-carry-no-credentials",
+        "missing-model-route-is-not-runnable"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "The route kind names subscription, api-key and local-model come from the draft agent schema, not from the confirmation, which chooses no provider. The confirmation states the bullet on route kinds is ADR substance; the schema and scan mechanics are not confirmed."
+    },
+    {
+      "id": "CE-0003",
+      "kind": "accepted-decision",
+      "claim": "Internal agents are ordinary user agents created through the same public setup and templates; their configurations live in user data, and shipped templates stay generic with no personal names.",
+      "source": {
+        "title": "vivarium ADR-0002, Internal agents use the public setup",
+        "locator": "docs/adr/0002-internal-agents-use-the-public-setup.md, owner confirmation paragraph and Decision",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#template",
+        "CAP-20.1"
+      ],
+      "integrity": {
+        "repository": "vivarium",
+        "commit": "f1978a31bc6de96f53d58b30d47c7ee21163575f",
+        "path": "docs/adr/0002-internal-agents-use-the-public-setup.md",
+        "blob": "7e09ff5fd85be2cc80a688713cd4c9ff537271a2"
+      },
+      "alternatives": [
+        "A template that carries a user identity and runs as shipped (rejected: it would be a preset, not an example)"
+      ],
+      "falsification": [
+        "agent-template-validates-and-never-runs"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "How many example templates ship and how CI scans for names are outside the confirmation and do not bind this slice."
+    },
+    {
+      "id": "CE-0004",
+      "kind": "accepted-decision",
+      "claim": "Owner rulings of 2026-11-25: user agent identity is distinct from execution roles; there is no fixed private roster; template and executable definitions validate separately; chosen-in-setup is never runnable; setup may finish without a model route and the agent stays not runnable with a typed reason; free-text standing rules never authorize; higher autonomy never expands the tools, resources or data an agent may access.",
+      "source": {
+        "title": "Owner rulings of 2026-11-25, restated in the umbrella advanced system plan",
+        "locator": "Owner decision record (private, not citable by path); public restatement in docs/roadmap/advanced-system-plan.md, rows \"Templates never run\", \"Character and job as records\", \"Standing rules are records, not prose\", \"Execution roles, not fixed identities\"",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md",
+        "CAP-20.1"
+      ],
+      "integrity": {
+        "repository": "vivarium",
+        "commit": "f1978a31bc6de96f53d58b30d47c7ee21163575f",
+        "path": "docs/roadmap/advanced-system-plan.md",
+        "blob": "5111bf9d841fb0b42d295e4c64e1ef64107eff4e"
+      },
+      "alternatives": [
+        "Fixed role ids as agent identity (rejected by the ruling)",
+        "One record for template and definition (rejected by the ruling)"
+      ],
+      "falsification": [
+        "role-change-does-not-replace-identity",
+        "placeholder-is-refused-at-execution",
+        "missing-model-route-is-not-runnable",
+        "free-text-grants-no-authority"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "The binding text is a private record; a public reader can check only the restatement, which is labelled planned in the umbrella. The challenger should compare this claim with the private record."
+    },
+    {
+      "id": "CE-0005",
+      "kind": "decision-axis",
+      "claim": "Templates and user definitions are two record kinds, and executability is computed for a run, never stored.",
+      "source": {
+        "title": "Decision axis for the CAP-20.1 record shape",
+        "locator": "docs/contracts/agent-definition.md, \"Records\" and \"Validation states\"",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#validation-states"
+      ],
+      "integrity": {
+        "repository": "seed",
+        "commit": "cfe08d6a6ef858b07adf855904215ce604be8932",
+        "path": "src/model-profile.mjs",
+        "blob": "8ea3b2b5ebad428890f1aec0f8ebd880436a603c"
+      },
+      "accepted": "agent.template and agent.definition as distinct kinds; the executable state is the result of executableAgent, branded in process and recomputed after any reload.",
+      "alternatives": [
+        "One record with a stored status or ready flag (rejected: a stored flag can be hand-edited and goes stale when a policy changes)",
+        "Three stored kinds, with an executable kind on disk (rejected: duplicates the record and stays executable after its policy is revoked)"
+      ],
+      "acceptanceCondition": "A template is refused by agentReadiness and executableAgent; a definition becomes executable only with verified facts; a hand-built object that looks executable is not recognised by isExecutableAgent.",
+      "falsification": [
+        "agent-template-validates-and-never-runs",
+        "executable-definition-requires-verified-facts"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "The in-process brand does not survive serialization by design; a consumer that caches the executable result across a policy change must recompute it."
+    },
+    {
+      "id": "CE-0006",
+      "kind": "decision-axis",
+      "claim": "A definition identity is a caller-assigned id, independent of display name, template, and execution role, and the definition has no role field.",
+      "source": {
+        "title": "Decision axis for agent identity",
+        "locator": "docs/contracts/agent-definition.md, \"Identity\"; id grammar from templates/agent-setup/agent.schema.json, property id",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#identity"
+      ],
+      "integrity": {
+        "repository": "vivarium",
+        "commit": "f1978a31bc6de96f53d58b30d47c7ee21163575f",
+        "path": "templates/agent-setup/agent.schema.json",
+        "blob": "492818d2688a2fa6ee2d1e4f2e066791afea40a4"
+      },
+      "accepted": "id matches ^[a-z][a-z0-9-]{1,62}$ (the draft schema grammar), is assigned by the caller at creation, is never the placeholder, and references carry only the id.",
+      "alternatives": [
+        "Derive the id from the display name (rejected: a rename would break every reference)",
+        "Use an execution role as identity (rejected by the owner ruling)",
+        "Generate ids in seed (rejected: seed is deterministic and stores nothing)"
+      ],
+      "acceptanceCondition": "Two definitions that differ only in display name have equal references and authority views; a role or executionRole field is refused; a missing or malformed id is refused.",
+      "falsification": [
+        "display-name-change-preserves-identity",
+        "role-change-does-not-replace-identity",
+        "stable-identity-is-required"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "Uniqueness within a person's data is the caller's job. The grammar allows an id equal to a template id; nothing here forbids it."
+    },
+    {
+      "id": "CE-0007",
+      "kind": "decision-axis",
+      "claim": "The definition references an autonomy policy by id and holds no level, override, or standing rule, so there is no second policy model.",
+      "source": {
+        "title": "Decision axis for the autonomy slot",
+        "locator": "docs/contracts/agent-definition.md, \"Autonomy\"; umbrella docs/roadmap/system-work.md, seed slice S3",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#autonomy"
+      ],
+      "integrity": {
+        "repository": "vivarium",
+        "commit": "f1978a31bc6de96f53d58b30d47c7ee21163575f",
+        "path": "docs/roadmap/system-work.md",
+        "blob": "908ee5920dcf9363f20edf79590848360f32ced2"
+      },
+      "accepted": "autonomy is null (unselected) or { policy: <id> }; readiness needs a verified autonomyPolicy fact bound to that id.",
+      "alternatives": [
+        "Embed level and overrides as in the draft schema (rejected: competes with the S3 policy record, and a level change would need two records kept in step)",
+        "A boolean \"autonomy selected\" (rejected: it names no policy a run can read)"
+      ],
+      "acceptanceCondition": "A definition carrying level or overrides is refused; null autonomy yields autonomy-unselected; a policy reference without a verified fact yields autonomy-policy-unverified.",
+      "falsification": [
+        "missing-autonomy-is-not-runnable"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "The S3 policy id shape and whether S3 needs a revision in the reference are not decided; the reference may gain a field when S3 lands."
+    },
+    {
+      "id": "CE-0008",
+      "kind": "decision-axis",
+      "claim": "Persona text and free-form instructions are display data, and the authority view exposes only the id, the policy reference, and the tool scope.",
+      "source": {
+        "title": "Decision axis for free text",
+        "locator": "docs/contracts/agent-definition.md, \"Text never grants\" and \"Authority view\"",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#authority-view"
+      ],
+      "integrity": {
+        "repository": "vivarium",
+        "commit": "f1978a31bc6de96f53d58b30d47c7ee21163575f",
+        "path": "docs/roadmap/advanced-system-plan.md",
+        "blob": "5111bf9d841fb0b42d295e4c64e1ef64107eff4e"
+      },
+      "accepted": "Free text lives in displayName, character, job, and instructions; agentAuthority never reads them; the draft schema's free-text standingRules maps to instructions.",
+      "alternatives": [
+        "Keep the name standingRules for free text (rejected: it reads as permission, against the ruling that free-text rules never authorize)",
+        "Parse rule text into grants (rejected by the ruling)"
+      ],
+      "acceptanceCondition": "A definition whose text names tools, levels, or permissions has the same authority view and readiness as the same definition without that text.",
+      "falsification": [
+        "free-text-grants-no-authority"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "Renaming the draft field is a migration cost for the umbrella templates, recorded as a downstream requirement."
+    },
+    {
+      "id": "CE-0009",
+      "kind": "decision-axis",
+      "claim": "Readiness takes closed facts from the records that own them, each bound to the record it verifies, and seed infers none.",
+      "source": {
+        "title": "Decision axis for readiness facts",
+        "locator": "docs/contracts/agent-definition.md, \"Readiness\"",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#readiness"
+      ],
+      "integrity": {
+        "repository": "vivarium",
+        "commit": "f1978a31bc6de96f53d58b30d47c7ee21163575f",
+        "path": "docs/product/first-run-setup.md",
+        "blob": "b98d7e1f773ae7040052fbbe6ae10847614e2cf0"
+      },
+      "accepted": "Facts autonomyPolicy, modelRoute, and ownerConfirmation, each with verdict verified, refused, or unknown and the id or route it is about; an absent fact is unknown; a fact about a different record throws.",
+      "alternatives": [
+        "Seed resolves the facts itself (rejected: seed holds no stores and the owning records do not exist yet)",
+        "Unbound booleans (rejected: a verdict about one policy could be reused for another)"
+      ],
+      "acceptanceCondition": "Every fact absent, unknown, or refused leaves the definition not runnable with its reason; only verified facts bound to the definition's own policy, one of its routes, and its confirmation make it executable.",
+      "falsification": [
+        "executable-definition-requires-verified-facts"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "Owner confirmation as a readiness requirement rests on the setup page (\"Nothing starts until you press Finish\"), which is specified but outside the owner confirmation of ADR-0003. Open to challenge."
+    },
+    {
+      "id": "CE-0010",
+      "kind": "repository-contract",
+      "claim": "Seed validators use closed records, error text that names fields and never repeats a supplied value, and frozen copies; tool ids pass one grammar with a controlled verb set.",
+      "source": {
+        "title": "seed model profile and tool identity contracts",
+        "locator": "src/model-profile.mjs checkModelProfile and modelProfile; src/tool-id.mjs parseToolId; docs/contracts/provider.md \"Model profiles\" rule 4",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "src/agent-definition.mjs",
+        "docs/contracts/agent-definition.md#tool-scope"
+      ],
+      "integrity": {
+        "repository": "seed",
+        "commit": "cfe08d6a6ef858b07adf855904215ce604be8932",
+        "path": "src/tool-id.mjs",
+        "blob": "3d10f8a046179e0989bbdedf482c861d2e758a14",
+        "also": [
+          {
+            "path": "src/model-profile.mjs",
+            "blob": "8ea3b2b5ebad428890f1aec0f8ebd880436a603c"
+          },
+          {
+            "path": "test/model-profile.test.mjs",
+            "blob": "923229468c60edbb5457f499be4601a4de09c0cf"
+          }
+        ]
+      },
+      "holdingTests": [
+        "model-profile-shape-is-closed-and-holds-no-endpoint",
+        "model-profile-builds-a-frozen-copy",
+        "the grammar rejects what the contract forbids"
+      ],
+      "alternatives": [
+        "A new validation style for this module (rejected: two conventions in one package)"
+      ],
+      "falsification": [
+        "portable-records-carry-no-credentials",
+        "serialization-and-validation-are-deterministic"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "None beyond the convention itself changing in a later release."
+    },
+    {
+      "id": "CE-0011",
+      "kind": "synthetic-experiment",
+      "claim": "Two of the four example tool grants in the umbrella builder template fail seed's tool grammar, so toolScope validation will refuse that template as written.",
+      "source": {
+        "title": "Tool grammar experiment",
+        "locator": "templates/agent-setup/builder.json, toolGrants; seed src/tool-id.mjs parseToolId",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#tool-scope"
+      ],
+      "integrity": {
+        "repository": "vivarium",
+        "commit": "f1978a31bc6de96f53d58b30d47c7ee21163575f",
+        "path": "templates/agent-setup/builder.json",
+        "blob": "3711d640d7fbd9d59e8b18f51d6c4b48f62e64fa",
+        "seedCommit": "cfe08d6a6ef858b07adf855904215ce604be8932"
+      },
+      "experiment": {
+        "inputs": [
+          "repo.read",
+          "repo.write",
+          "shell.run",
+          "test.run"
+        ],
+        "command": "node --input-type=module -e \"import { parseToolId } from './src/tool-id.mjs'; for (const id of ['repo.read','repo.write','shell.run','test.run']) { try { parseToolId(id); console.log(id, 'pass'); } catch (e) { console.log(id, 'fail:', e.message); } }\"",
+        "result": [
+          "repo.read pass",
+          "repo.write pass",
+          "shell.run fail: Verb \"run\" in \"shell.run\" is not in the controlled verb set.",
+          "test.run fail: Verb \"run\" in \"test.run\" is not in the controlled verb set."
+        ]
+      },
+      "alternatives": [
+        "Accept any dotted name in toolScope (rejected: the scope would hold names admission cannot match)",
+        "Add run to the verb set (rejected here: a grammar change is a tool-id contract decision, not this slice)"
+      ],
+      "falsification": [
+        "portable-records-carry-no-credentials"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "Whether the umbrella renames its example tools or the grammar gains a verb is open; either is outside this slice."
+    },
+    {
+      "id": "CE-0012",
+      "kind": "primary-source",
+      "claim": "JSON.stringify writes string keys in property creation order and array-index keys first in ascending order, so two equal records built in different key orders serialize differently unless the serializer fixes the order.",
+      "source": {
+        "title": "ECMAScript 2024 Language Specification (ECMA-262, 15th edition), abstract operation OrdinaryOwnPropertyKeys",
+        "locator": "ECMA-262 2024 multipage edition, chapter ordinary-and-exotic-objects-behaviours, section 10.1.11 ([[OwnPropertyKeys]]), anchor sec-ordinaryownpropertykeys, algorithm steps 2 to 4",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "docs/contracts/agent-definition.md#serialization"
+      ],
+      "integrity": {
+        "sha256": "fa9a2bbcff1d80268e1bd559060bee81 1af730c2570b72ed96390e2e203dd2eb",
+        "of": "the fetched page bytes on 2026-11-28, written as two halves"
+      },
+      "experiment": {
+        "inputs": [
+          "{ id: 'x', kind: 'k' }",
+          "{ kind: 'k', id: 'x' }",
+          "{ b: 1, 2: 0, a: 1, 1: 0 }"
+        ],
+        "command": "node --input-type=module -e \"console.log(JSON.stringify({ id: 'x', kind: 'k' }) === JSON.stringify({ kind: 'k', id: 'x' })); console.log(JSON.stringify({ b: 1, 2: 0, a: 1, 1: 0 }));\"",
+        "result": [
+          "false",
+          "{\"1\":0,\"2\":0,\"b\":1,\"a\":1}"
+        ]
+      },
+      "alternatives": [
+        "Sort keys alphabetically (rejected: the contract field order reads better and is just as fixed)",
+        "Rely on caller key order (rejected: the experiment shows it varies)"
+      ],
+      "falsification": [
+        "serialization-and-validation-are-deterministic"
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "Holds while no record field name is an array index, which the closed field lists guarantee."
+    },
+    {
+      "id": "CE-0013",
+      "kind": "primary-source",
+      "claim": "A node:test test marked todo is executed but not treated as a failure and does not affect the exit code, so failing tests can be committed before their implementation while npm test stays green.",
+      "source": {
+        "title": "Node.js v22 documentation, Test runner, TODO tests",
+        "locator": "Node.js v22 API documentation, page api/test, section TODO tests (anchor todo-tests)",
+        "inspected": "2026-11-28"
+      },
+      "applies": [
+        "test/agent-definition.test.mjs (red-first commit)"
+      ],
+      "integrity": {
+        "sha256": "e3d30733aad3dc82b53c4ad4f428351d b4521adf3b8fa5cbce8e6081fb38535c",
+        "of": "the fetched page bytes on 2026-11-28 (documentation v22.23.5), written as two halves"
+      },
+      "alternatives": [
+        "A red commit that fails npm test (rejected: seed requires every commit green)",
+        "Tests and implementation in one commit (rejected: loses the red-first receipt)"
+      ],
+      "falsification": [
+        "The red-first commit reports its new tests as todo failures and exits 0; the implementation commit removes todo and the same tests pass."
+      ],
+      "challenger": "pending: independent challenge",
+      "disposition": "pending",
+      "uncertainty": "The documentation inspected is for the v22 line; the local runtime used for the receipts is v24. Behaviour is the same in both runs recorded in the pull request."
+    }
+  ]
+}

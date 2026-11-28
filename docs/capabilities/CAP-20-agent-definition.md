@@ -10,7 +10,7 @@
 - Status: `proposed`
 - Claim: `planned`
 - Depends on: none
-- Research: contingency-supported (bounded procedure in ADR-0001)
+- Research: contingency-supported (see [ADR-0001](../adr/0001-contingency-evidence-for-the-first-agent-definition-slice.md))
 
 ## Why
 

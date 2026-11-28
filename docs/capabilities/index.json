@@ -446,7 +446,9 @@
         "seed#10"
       ],
       "commits": [],
-      "adr": [],
+      "adr": [
+        "docs/adr/0001-contingency-evidence-for-the-first-agent-definition-slice.md"
+      ],
       "decision": null,
       "updated": "2026-11-28"
     }
