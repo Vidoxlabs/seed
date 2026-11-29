@@ -33,7 +33,8 @@ that gates an action reads the same table.
   or `deny` per the design brief's action-class table: reads ask at level 1 and run from 2;
   reversible writes ask through level 2 and run from 3; external or irreversible actions ask
   through level 4 and run at 5 only under a standing rule; spending runs at 5 only within a
-  set budget; and credentials ask at every level, so no override lowers that.
+  set budget and with an explicit matching currency; and credentials ask at every level,
+  so no override lowers that.
 - An unknown or ambiguous action class classifies upward, to the strictest class.
 - A missing or invalid policy denies every non-read and says why, in a typed reason; it
   never invents a level.
@@ -80,6 +81,9 @@ In `test/autonomy-policy.test.mjs`:
 - `a per-class override sets the level for that class only`
 - `a standing rule covers one exact action and scope, and revocation ends it`
 - `spending at level 5 runs only within the budget the person set`
+- `spend asks when the currency is missing`
+- `spend asks when the currency is not a string`
+- `spend asks when the currency is malformed`
 - `the record is closed, and its errors name fields and never repeat values`
 - `a standing rule record is exact and repeats are refused`
 - `the canonical copy is frozen and serialization is deterministic`
@@ -115,6 +119,8 @@ decisions of 2026-11-25.
 
 ## Evidence
 
+- The spend currency tests exercise missing, non-string, and malformed codes. The budget
+  test still covers matching and mismatched currencies, the amount check, and the cap.
 - `npm test` green with the slice: 128 tests pass on this branch (117 on `main` before;
   +11, one per acceptance test above).
 - The no-default rule is held three ways: the missing-`level` validation error, a source
@@ -126,6 +132,8 @@ decisions of 2026-11-25.
 
 ## Changes
 
+- `2026-11-29`: Ask before spending if the action lacks a valid currency code
+  (follow-up to CAP-21, seed#11).
 - `2026-11-28`: Ship the autonomy policy record, validator, and decision function in seed
   0.12.0, and mark `CAP-21.1` landed (CAP-21, seed#11).
 - `2026-11-28`: Initial capability specification registered with `CAP-21.1` landed

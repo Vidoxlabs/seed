@@ -34,7 +34,7 @@ Closed: every listed field is required, and no other field is accepted.
 | `level` | the person's choice, an integer `1` to `5`. **Required. Nothing is preselected and nothing fills a gap** |
 | `overrides` | per-class levels, keyed `read`, `write`, `external`, `spend`, `credential`, each `1` to `5`; any key may be absent |
 | `standingRules` | 0 to 32 rules, each `{ id, action, scope, note? }`: one exact action and scope |
-| `spendBudget` | `null`, or `{ amount, currency }`: a positive amount and a three-letter code |
+| `spendBudget` | `null`, or `{ amount, currency }`: a positive amount and a three-letter uppercase code |
 
 A standing rule's `action` passes the tool grammar in [tool-id.md](tool-id.md); `scope` and
 the display-only `note` are 1 to 200 characters; a repeat of one action and scope is refused.
@@ -68,8 +68,10 @@ The return is a frozen `{ decision, reason }`:
   still in the list. `context` carries `{ action, scope }`; the match is exact, the note is
   never read, and removing the rule by id ends the permission.
 - `budget`: `context` carries `{ amount, currency }` and the amount is within the budget
-  the person set, in the same currency. No budget, no amount, a different currency, or an
-  amount over the cap asks instead.
+  the person set, in the same currency. A missing or invalid amount asks with
+  `amount-unknown`. A missing or invalid three-letter uppercase currency code asks with
+  `currency-unknown`. A different valid code asks with `currency-mismatch`. No budget or
+  an amount over the cap also asks.
 - `deny`: only without a usable policy. A missing policy asks before a read and denies
   every other class, with its reason (`autonomy-policy-missing`); an invalid record is the
   same, with `autonomy-policy-invalid`. A run without a policy never invents a level.
@@ -104,6 +106,8 @@ parse and re-serialize is byte-identical.
 
 ## Changes
 
+- Unreleased: Require the spend action to supply a valid currency code before applying a
+  budget (follow-up to CAP-21, seed#11).
 - `0.12.0` adds `src/autonomy-policy.mjs` with `checkAutonomyPolicy`, `autonomyPolicy`,
   `decide`, `serializeAutonomyPolicy`, `AutonomyPolicyError`, and the frozen enums above
   (CAP-21, seed#11). Additive; no existing export changed.

@@ -18,3 +18,7 @@ Earlier release history (0.2.0 through 0.8.0) lives in the Changes sections of d
 ### Changed
 
 - Rule 3 of the run model and the run-engine paragraph state that a restart resumes from a receipt, not an intent, and that an intent with no receipt goes to the owner (CAP-12, seed#7).
+
+### Fixed
+
+- Ask before spending when the action currency is missing or malformed, addressing the autonomy policy review finding (CAP-21, seed#11).
