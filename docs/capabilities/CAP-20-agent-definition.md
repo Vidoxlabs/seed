@@ -130,7 +130,7 @@ None defined by this capability.
 - Context routes, question delivery, memory scope, and packs. They are left out of `CAP-20.1` until their owning decisions and records exist.
 - Reading files, storing definitions, generating identifiers, or calling any network service. The caller parses and stores; seed validates.
 
-## Family rules and conflicts
+## Shared rules and conflicts
 
 - **No default autonomy.** Nothing in `CAP-20` preselects or infers an autonomy level, a workflow style, or a model route (umbrella ADR-0003).
 - **Route kinds and labels only.** A definition never holds a key, a token, or an endpoint (umbrella ADR-0004).

@@ -88,7 +88,7 @@ None defined by this capability.
 - Persisting approval policies across runs ("always allow" wildcard grants) without an explicit future capability and owner decision.
 - Letting any model output, specialist verdict, or memory recall record satisfy an owner gate.
 
-## Family rules and conflicts
+## Shared rules and conflicts
 
 - **Owner is the only gate authority**: Neither `aestivation` review verdicts nor `myosotis` memory entries can ratify or bypass an owner gate (`CAP-07` cross-check).
 - **Receipts over self-report**: Approval applies only to the exact `argsDigest` or `planDigest` presented; edited arguments or edited plans re-enter schema validation and intent or gate recording before execution.

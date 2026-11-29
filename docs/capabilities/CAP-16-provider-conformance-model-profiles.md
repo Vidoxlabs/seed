@@ -76,7 +76,7 @@ None defined by this capability. Probe diagnostic output and runtime trace event
 - Opening network connections, probing ports, or discovering endpoints from inside `seed` (`test/model-alias.test.mjs` enforces zero network/listener code in `seed/src/`).
 - Recording endpoint addresses, hostnames, or credentials inside model profiles or trace logs.
 
-## Family rules and conflicts
+## Shared rules and conflicts
 
 - **No silent fallback**: Unavailable models or unknown capability slots stay `unknown` or error cleanly; neither `seed` nor `bloom` silently substitutes another model or guesses an optimistic context limit.
 - **Missing metrics stay null**: Conforms strictly to `provider.md` rule 1 (`null`, never `0`, never invented) and `CAP-10` privacy rules (no endpoint address logged).

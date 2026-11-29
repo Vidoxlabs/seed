@@ -77,7 +77,7 @@ None defined by this capability. Store persistence events and trace hooks belong
 - Shipping SQLite bindings, filesystem database drivers, or migration runners inside `seed`.
 - Storing memory records (`myosotis`), retrieval corpuses (`capillary`), or binary artifact blobs inside the run store.
 
-## Family rules and conflicts
+## Shared rules and conflicts
 
 - **Zero runtime dependencies**: `seed` ships no database engine; SQLite stays in `bloom` behind the injected store interface.
 - **One authority per fact**: The run store holds run facts (objectives, attempts, intents, receipts, leases, checkpoints) and never duplicates memory or retrieval stores.
