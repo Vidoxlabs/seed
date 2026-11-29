@@ -58,7 +58,7 @@ const isLevel = (value) => Number.isInteger(value) && value >= AUTONOMY_LEVEL_MI
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 // The same shapes that mean a key, a token, or an endpoint in the agent-definition
-// contract. The copy can lag its sibling; the lag is debt, paid when either list grows.
+// contract. The two lists can drift. Reconcile them when either changes.
 const CREDENTIAL_SHAPES = [
   /[a-z][a-z0-9+.-]*:\/\//i,
   /(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])/,
