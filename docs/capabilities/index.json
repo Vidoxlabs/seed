@@ -467,7 +467,7 @@
       "slices": [
         {
           "id": "CAP-21.1",
-          "title": "The autonomy policy record: level, per-class overrides, standing rules, spend budget, and the decision function",
+          "title": "The autonomy policy record: level, per-class overrides, standing rules, and budget decisions that require the spend currency",
           "milestone": "M3",
           "status": "landed"
         }
@@ -485,7 +485,7 @@
       "commits": [],
       "adr": [],
       "decision": null,
-      "updated": "2026-11-28"
+      "updated": "2026-11-29"
     }
   ]
 }

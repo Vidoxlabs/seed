@@ -56,6 +56,7 @@ const ID_RULE = 'must be lowercase letters, digits, and hyphens, starting with a
 const LIMITS = { scope: 200, note: 200, rules: 32, amount: 1_000_000_000 };
 const isLevel = (value) => Number.isInteger(value) && value >= AUTONOMY_LEVEL_MIN && value <= AUTONOMY_LEVEL_MAX;
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const isCurrencyCode = (value) => typeof value === 'string' && /^[A-Z]{3}$/.test(value);
 
 // The same shapes that mean a key, a token, or an endpoint in the agent-definition
 // contract. The two lists can drift. Reconcile them when either changes.
@@ -151,7 +152,7 @@ function checkSpendBudget(errors, budget) {
     errors.push(`spendBudget.amount must be a positive number of at most ${LIMITS.amount}.`);
   }
   if (!Object.hasOwn(budget, 'currency')) errors.push('spendBudget.currency is required.');
-  else if (typeof budget.currency !== 'string' || !/^[A-Z]{3}$/.test(budget.currency)) {
+  else if (!isCurrencyCode(budget.currency)) {
     errors.push('spendBudget.currency must be a three-letter code.');
   }
 }
@@ -239,10 +240,10 @@ const STRICTEST_CLASS = AUTONOMY_CLASSES[AUTONOMY_CLASSES.length - 1];
  *   else classifies upward to the strictest class
  * @param {{ action?: string, scope?: string, amount?: number, currency?: string }} [context]
  *   the exact action a standing rule matches: a tool id and its scope, and for spending,
- *   the amount and its three-letter currency
+ *   the amount and its three-letter uppercase currency code
  * @returns {{ decision: 'ask' | 'auto' | 'standing-rule' | 'budget' | 'deny', reason: string }}
  *   frozen. 'standing-rule' means a rule the person wrote covers this exact action and
- *   scope; 'budget' means the amount is within the budget the person set; 'deny' appears
+ *   scope; 'budget' means the amount is within the budget in the same currency; 'deny' appears
  *   only without a usable policy, and every non-read is denied with its reason.
  */
 export function decide(policy, actionClass, context = {}) {
@@ -273,7 +274,10 @@ export function decide(policy, actionClass, context = {}) {
     }
     const amount = typeof context.amount === 'number' && Number.isFinite(context.amount) && context.amount > 0 ? context.amount : null;
     if (amount === null) return Object.freeze({ decision: 'ask', reason: classified ?? 'amount-unknown' });
-    const currency = typeof context.currency === 'string' ? context.currency : data.spendBudget.currency;
+    const currency = context.currency;
+    if (!isCurrencyCode(currency)) {
+      return Object.freeze({ decision: 'ask', reason: classified ?? 'currency-unknown' });
+    }
     if (currency !== data.spendBudget.currency) {
       return Object.freeze({ decision: 'ask', reason: classified ?? 'currency-mismatch' });
     }
