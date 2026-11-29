@@ -29,6 +29,9 @@ that gates an action reads the same table.
 - One closed record, `autonomy.policy`: a required level from 1 to 5, per-class overrides,
   standing rules that match one exact action and scope, and a spend budget. No default level
   exists in the schema, the code, or any fallback.
+- A starter policy explicitly records its origin and fixes its level at 2 with empty
+  overrides and standing rules and no budget. It allows a read only inside a folder the
+  caller verifies the person opened. It asks for every other class.
 - `decide(policy, actionClass, context)` returns `ask`, `auto`, `standing-rule`, `budget`,
   or `deny` per the design brief's action-class table: reads ask at level 1 and run from 2;
   reversible writes ask through level 2 and run from 3; external or irreversible actions ask
@@ -75,6 +78,10 @@ In `test/autonomy-policy.test.mjs`:
 
 - `the package entry exports the autonomy policy surface`
 - `the record carries no default level anywhere`
+- `starter origin round-trips without recording an owner choice`
+- `starter origin rejects elevation and authorization records`
+- `starter reads require a caller-verified target in the opened folder`
+- `starter decisions always ask for non-reads`
 - `the design brief table decides every level and class cell` (all 25 cells)
 - `a run without a policy is denied every non-read, with its reason`
 - `an unknown action class classifies upward, to the strictest class`
@@ -92,7 +99,7 @@ In `test/autonomy-policy.test.mjs`:
 
 - `CAP-21.1` (`seed`, milestone `M3`, status `landed`): the autonomy policy record, its
   validator, the decision function over the design brief's table, and the no-default rule,
-  held three ways.
+  including the explicit starter origin and read scope.
 
 ## Non-goals
 
@@ -119,6 +126,9 @@ decisions of 2026-11-25.
 
 ## Evidence
 
+- Four tests cover starter serialization, escalation refusal, the folder check, and
+  decisions for non-reads. Existing owner-policy tests still exercise all 25 table cells
+  and unchanged canonical serialization.
 - The spend currency tests exercise missing, non-string, and malformed codes. The budget
   test still covers matching and mismatched currencies, the amount check, and the cap.
 - `npm test` green with the slice: 128 tests pass on this branch (117 on `main` before;
@@ -132,6 +142,8 @@ decisions of 2026-11-25.
 
 ## Changes
 
+- `2026-11-29`: Add the explicit starter origin and scoped read decisions
+  (seed#15, [ADR-0002](../adr/0002-explicit-starter-autonomy.md)).
 - `2026-11-29`: Ask before spending if the action lacks a valid currency code
   (follow-up to CAP-21, seed#11).
 - `2026-11-28`: Ship the autonomy policy record, validator, and decision function in seed

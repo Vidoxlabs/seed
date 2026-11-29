@@ -7,3 +7,4 @@ ADRs here are numbered sequentially from `0001` as `docs/adr/NNNN-<slug>.md`. Ag
 | ADR | Title | Status |
 | --- | --- | --- |
 | [0001](0001-contingency-evidence-for-the-first-agent-definition-slice.md) | Contingency evidence for the first agent-definition slice | `Proposed` |
+| [0002](0002-explicit-starter-autonomy.md) | Explicit autonomy for starter agents | `Proposed` |

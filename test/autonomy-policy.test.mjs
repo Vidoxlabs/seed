@@ -37,6 +37,50 @@ test('the record carries no default level anywhere', () => {
   assert.deepEqual(decide(without, 'write'), { decision: 'deny', reason: 'autonomy-policy-invalid' });
 });
 
+test('starter origin round-trips without recording an owner choice', () => {
+  const starter = levelPolicy(2, { origin: 'starter' });
+  const text = serializeAutonomyPolicy(starter);
+  assert.equal(JSON.parse(text).origin, 'starter');
+  assert.equal(serializeAutonomyPolicy(JSON.parse(text)), text);
+  assert.equal(Object.hasOwn(autonomyPolicy(levelPolicy(2)), 'origin'), false);
+  assert.deepEqual(decide(levelPolicy(2), 'read'), { decision: 'auto', reason: 'level-2-read' });
+});
+
+test('starter origin rejects elevation and authorization records', () => {
+  for (const change of [
+    { origin: 'owner' },
+    { level: 1 },
+    { level: 3 },
+    { overrides: { write: 3 } },
+    { standingRules: [{ id: 'rule-one', action: 'mail.create', scope: 'status' }] },
+    { spendBudget: { amount: 10, currency: 'USD' } },
+  ]) {
+    const starter = levelPolicy(2, { origin: 'starter', ...change });
+    assert.equal(checkAutonomyPolicy(starter).ok, false);
+    assert.deepEqual(decide(starter, 'write'), { decision: 'deny', reason: 'autonomy-policy-invalid' });
+  }
+});
+
+test('starter reads require a caller-verified target in the opened folder', () => {
+  const starter = levelPolicy(2, { origin: 'starter' });
+  assert.deepEqual(decide(starter, 'read', { insideOpenedFolder: true }),
+    { decision: 'auto', reason: 'starter-read' });
+  for (const context of [undefined, null, {}, { insideOpenedFolder: false }, { insideOpenedFolder: 'true' },
+    Object.create({ insideOpenedFolder: true })]) {
+    assert.deepEqual(decide(starter, 'read', context),
+      { decision: 'deny', reason: 'starter-read-outside-opened-folder' });
+  }
+});
+
+test('starter decisions always ask for non-reads', () => {
+  const starter = levelPolicy(2, { origin: 'starter' });
+  const scope = { insideOpenedFolder: true, amount: 1, currency: 'USD' };
+  for (const name of ['write', 'external', 'spend', 'credential']) {
+    assert.deepEqual(decide(starter, name, scope), { decision: 'ask', reason: `starter-${name}` });
+  }
+  assert.deepEqual(decide(starter, 'command', scope), { decision: 'ask', reason: 'starter-unknown-action-class' });
+});
+
 test('the design brief table decides every level and class cell', () => {
   const expected = {
     //            L1          L2          L3          L4          L5

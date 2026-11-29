@@ -467,7 +467,7 @@
       "slices": [
         {
           "id": "CAP-21.1",
-          "title": "The autonomy policy record: level, per-class overrides, standing rules, and budget decisions that require the spend currency",
+          "title": "Autonomy policy records and decisions for an owner-selected level or an explicitly scoped starter",
           "milestone": "M3",
           "status": "landed"
         }
@@ -480,10 +480,15 @@
         "test/autonomy-policy.test.mjs"
       ],
       "prs": [
-        "seed#11"
+        "seed#11",
+        "seed#15"
       ],
-      "commits": [],
-      "adr": [],
+      "commits": [
+        "ecabdb9c6aa8e0692e37aba5ae05de83e11f89af"
+      ],
+      "adr": [
+        "docs/adr/0002-explicit-starter-autonomy.md"
+      ],
       "decision": null,
       "updated": "2026-11-29"
     }
