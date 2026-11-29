@@ -1,4 +1,4 @@
-<!-- Managed file. Propose changes by pull request; they are carried into the shared templates. hash: 95c6a68d90fb01fc -->
+<!-- Managed file. Propose changes by pull request; they are carried into the shared templates. hash: 70ce534b46cea44d -->
 
 # Seed workspace
 
