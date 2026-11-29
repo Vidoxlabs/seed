@@ -80,7 +80,7 @@ None defined by this capability. Validation and repair events in the team trace 
 - Coercing argument types or silently stripping unknown keys when `additionalProperties: false` is set.
 - Adding any runtime dependency or external schema validation package.
 
-## Family rules and conflicts
+## Shared rules and conflicts
 
 - **Zero runtime dependencies**: Schema checking and validation are pure hand-written JavaScript in `seed` with zero dependencies.
 - **Additive compatibility**: `outputSchema` is strictly optional so existing `seed` `0.8.0` callers remain unbroken; adding `outputSchema` and new exports is a minor version bump.

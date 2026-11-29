@@ -101,7 +101,7 @@ In `test/autonomy-policy.test.mjs`:
 - The setup-answers record, the question record, and per-rule budgets and expiry: later
   slices, named in the roadmap.
 
-## Family rules and conflicts
+## Shared rules and conflicts
 
 - **No default autonomy.** `level` is required and nothing preselects or infers it (umbrella
   ADR-0003).
