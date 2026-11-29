@@ -122,8 +122,32 @@ test('spending at level 5 runs only within the budget the person set', () => {
     { decision: 'ask', reason: 'currency-mismatch' });
   assert.deepEqual(decide(budgeted, 'spend', { currency: 'USD' }),
     { decision: 'ask', reason: 'amount-unknown' });
+  assert.deepEqual(decide(budgeted, 'spend'),
+    { decision: 'ask', reason: 'amount-unknown' });
   assert.deepEqual(decide(levelPolicy(5), 'spend', { amount: 3, currency: 'USD' }),
     { decision: 'ask', reason: 'no-budget-set' });
+});
+
+test('spend asks when the currency is missing', () => {
+  const budgeted = levelPolicy(5, { spendBudget: { amount: 10, currency: 'USD' } });
+  assert.deepEqual(decide(budgeted, 'spend', { amount: 3 }),
+    { decision: 'ask', reason: 'currency-unknown' });
+});
+
+test('spend asks when the currency is not a string', () => {
+  const budgeted = levelPolicy(5, { spendBudget: { amount: 10, currency: 'USD' } });
+  for (const currency of [42, null]) {
+    assert.deepEqual(decide(budgeted, 'spend', { amount: 3, currency }),
+      { decision: 'ask', reason: 'currency-unknown' });
+  }
+});
+
+test('spend asks when the currency is malformed', () => {
+  const budgeted = levelPolicy(5, { spendBudget: { amount: 10, currency: 'USD' } });
+  for (const currency of ['', 'usd', 'U5D', 'US', 'USD\n', ' USD']) {
+    assert.deepEqual(decide(budgeted, 'spend', { amount: 3, currency }),
+      { decision: 'ask', reason: 'currency-unknown' }, JSON.stringify(currency));
+  }
 });
 
 test('the record is closed, and its errors name fields and never repeat values', () => {
