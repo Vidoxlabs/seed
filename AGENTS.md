@@ -87,7 +87,7 @@ This file is the working method. A skill adds instructions and grants nothing: n
 
 ## Agents
 
-One working method lives here. Do not add a roster of agents, and do not edit a sibling repository from this checkout. Specialists are the workspace's job.
+One working method lives here. Do not add a roster of agents. Keep edits in this repository. Specialists are the workspace's job.
 
 ## References
 
