@@ -1,3 +1,5 @@
+<!-- Managed file. Propose changes by pull request; they are carried into the shared templates. hash: 70ce534b46cea44d -->
+
 # Seed workspace
 
 Seed is a public repository. Everything committed here can be read by anyone.
