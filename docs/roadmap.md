@@ -23,7 +23,7 @@ Rules the roadmap obeys:
 
 ## Capability mapping
 
-How the staged roadmap maps to the family capability ledger (`docs/capabilities/index.json` and the hub timeline in `Vidoxlabs/docs`):
+How the staged roadmap maps to the shared capability ledger (`docs/capabilities/index.json` and the hub timeline in `Vidoxlabs/docs`):
 
 | Stage | Capabilities | Role in `seed` |
 | --- | --- | --- |

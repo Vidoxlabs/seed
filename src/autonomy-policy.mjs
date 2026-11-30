@@ -1,9 +1,8 @@
 /**
  * The autonomy policy record. Specified in docs/contracts/autonomy-policy.md (CAP-21.1).
- * A policy holds the level a person chose in setup, the per-class overrides they set later,
- * the standing rules they wrote, and the spend budget they capped. Nothing here reads a
- * file, opens a connection, or grants a tool: the caller parses and stores, and seed
- * validates and decides.
+ * A policy records the person's explicit level and authorization settings, or the fixed
+ * starter limits before they choose. Nothing here reads a file, opens a connection, or
+ * grants a tool: the caller parses and stores, and seed validates and decides.
  *
  * There is no default level. A record without a level is invalid, and a run without a
  * policy is denied every non-read action with a stated reason. The decision table is
@@ -25,6 +24,7 @@ export class AutonomyPolicyError extends Error {
 
 export const AUTONOMY_POLICY_KIND = 'autonomy.policy';
 export const AUTONOMY_POLICY_SCHEMA_VERSION = 1;
+const STARTER_LEVEL = 2;
 /** The action classes the design brief's table names, least to most strict. */
 export const AUTONOMY_CLASSES = Object.freeze(['read', 'write', 'external', 'spend', 'credential']);
 /** Every level a person may choose. Nothing is preselected and nothing fills a gap. */
@@ -34,7 +34,7 @@ export const AUTONOMY_LEVEL_MAX = 5;
 export const AUTONOMY_DECISIONS = Object.freeze(['ask', 'auto', 'standing-rule', 'budget', 'deny']);
 /** Record fields, in the order the constructor and the serializer write them. */
 export const POLICY_FIELDS = Object.freeze([
-  'kind', 'schema', 'id', 'level', 'overrides', 'standingRules', 'spendBudget',
+  'kind', 'schema', 'id', 'origin', 'level', 'overrides', 'standingRules', 'spendBudget',
 ]);
 /** Fields of one standing rule, in order. */
 export const RULE_FIELDS = Object.freeze(['id', 'action', 'scope', 'note']);
@@ -172,7 +172,10 @@ function checkPolicy(record, errors) {
   }
   if (!Object.hasOwn(record, 'id')) errors.push('id is required.');
   else checkId(errors, 'id', record.id);
-  // No default level exists anywhere: the field is required as the person's explicit choice.
+  const hasOrigin = Object.hasOwn(record, 'origin');
+  const starter = hasOrigin && record.origin === 'starter';
+  if (hasOrigin && !starter) errors.push('origin must be starter when present.');
+  // Every policy supplies a level. The origin distinguishes the fixed starter policy.
   if (!Object.hasOwn(record, 'level')) errors.push('level is required. A person chooses 1 to 5; nothing is preselected.');
   else if (!isLevel(record.level)) errors.push(`level must be an integer from ${AUTONOMY_LEVEL_MIN} to ${AUTONOMY_LEVEL_MAX}.`);
   if (!Object.hasOwn(record, 'overrides')) errors.push('overrides is required; use an empty object when no class is overridden.');
@@ -189,6 +192,16 @@ function checkPolicy(record, errors) {
   else checkStandingRules(errors, record.standingRules);
   if (!Object.hasOwn(record, 'spendBudget')) errors.push('spendBudget is required; use null when no budget is set.');
   else checkSpendBudget(errors, record.spendBudget);
+  if (starter) {
+    if (record.level !== STARTER_LEVEL) errors.push('a starter policy must have level 2.');
+    if (isRecord(record.overrides) && Object.keys(record.overrides).length > 0) {
+      errors.push('a starter policy must have empty overrides.');
+    }
+    if (Array.isArray(record.standingRules) && record.standingRules.length > 0) {
+      errors.push('a starter policy must have no standing rules.');
+    }
+    if (record.spendBudget !== null) errors.push('a starter policy must have a null spend budget.');
+  }
   return true;
 }
 
@@ -209,6 +222,7 @@ export function autonomyPolicy(record) {
     kind: AUTONOMY_POLICY_KIND,
     schema: AUTONOMY_POLICY_SCHEMA_VERSION,
     id: data.id,
+    ...(Object.hasOwn(data, 'origin') ? { origin: data.origin } : {}),
     level: data.level,
     overrides: Object.freeze(Object.fromEntries(
       AUTONOMY_CLASSES.filter((name) => Object.hasOwn(data.overrides, name)).map((name) => [name, data.overrides[name]])
@@ -238,13 +252,14 @@ const STRICTEST_CLASS = AUTONOMY_CLASSES[AUTONOMY_CLASSES.length - 1];
  *   fails closed)
  * @param {string} actionClass one of read, write, external, spend, credential; anything
  *   else classifies upward to the strictest class
- * @param {{ action?: string, scope?: string, amount?: number, currency?: string }} [context]
+ * @param {{ action?: string, scope?: string, amount?: number, currency?: string, insideOpenedFolder?: boolean }} [context]
  *   the exact action a standing rule matches: a tool id and its scope, and for spending,
- *   the amount and its three-letter uppercase currency code
+ *   the amount and its three-letter uppercase currency code. For a starter read, the
+ *   caller verifies that the target is inside a folder opened by the person.
  * @returns {{ decision: 'ask' | 'auto' | 'standing-rule' | 'budget' | 'deny', reason: string }}
  *   frozen. 'standing-rule' means a rule the person wrote covers this exact action and
- *   scope; 'budget' means the amount is within the budget in the same currency; 'deny' appears
- *   only without a usable policy, and every non-read is denied with its reason.
+ *   scope; 'budget' means the amount is within the budget in the same currency. 'deny'
+ *   means either an unusable policy for a non-read or a starter read outside the folder.
  */
 export function decide(policy, actionClass, context = {}) {
   const data = snapshot(policy);
@@ -258,6 +273,13 @@ export function decide(policy, actionClass, context = {}) {
   }
   const name = AUTONOMY_CLASSES.includes(actionClass) ? actionClass : STRICTEST_CLASS;
   const classified = name === actionClass ? null : 'unknown-action-class';
+  if (Object.hasOwn(data, 'origin')) {
+    if (name !== 'read') return Object.freeze({ decision: 'ask', reason: `starter-${classified ?? name}` });
+    const opened = isRecord(context) && Object.hasOwn(context, 'insideOpenedFolder') && context.insideOpenedFolder === true;
+    return Object.freeze(opened
+      ? { decision: 'auto', reason: 'starter-read' }
+      : { decision: 'deny', reason: 'starter-read-outside-opened-folder' });
+  }
   const level = Object.hasOwn(data.overrides, name) ? data.overrides[name] : data.level;
   const base = DECISION_TABLE[name][level];
   const answer = { decision: base, reason: classified ?? `level-${level}-${name}` };

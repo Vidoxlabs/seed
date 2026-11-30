@@ -84,7 +84,7 @@ None defined in `seed`. Step graph lifecycle and checkpoint events emitted by `b
 - Writing directly to disk or SQLite from `seed` (persistence belongs to `CAP-13` and `bloom`).
 - Executing arbitrary inline code strings in route conditions or reducer declarations (conditions and reducers are named lookups against caller-supplied pure JS maps).
 
-## Family rules and conflicts
+## Shared rules and conflicts
 
 - **Intent-first rule 3**: Checkpoints never authorize blind re-execution of non-idempotent recorded intents; unclear intents pause for the owner (`CAP-06`).
 - **One authority per fact**: Checkpoints store run graph state and digests only, never duplicating `myosotis` memory records or `capillary` context packets.

@@ -71,7 +71,7 @@ None defined by this capability. Policy denials emit typed events on `bloom`'s `
 - Shipping OS-level containerization, kernel namespace setup, or host filesystem operations inside `seed`.
 - Allowing raw host absolute paths inside public capability contracts, tool IDs, or portable intent records.
 
-## Family rules and conflicts
+## Shared rules and conflicts
 
 - **Public safety**: Virtual path mapping keeps host directories out of public logs, trace records, and capability specs.
 - **No silent widening**: An agent or tool call cannot add workspace roots or flip `allowShell` mid-attempt; objective scope boundaries stay immutable once `ready`.

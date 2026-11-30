@@ -55,18 +55,18 @@ Notes on the odd ones out:
 - **The admission transport.** Its historical name is retired. The public successor is
   `aestivation`, and in prose the concept stays the admission and ratification loop.
 
-## Family naming: the botanic line
+## System naming: the botanic line
 
-The public-product family takes its names from botany (ratified by the owner,
+The public products take their names from botany (ratified by the owner,
 2026-11-23). The names are a stack, not a call chain. `seed` is the contract floor:
 run records, tool identity, and the provider-shape checker. `capillary`, `myosotis`,
 `aestivation`, and `drosera` are peers. They do not import each other. `bloom` is the
 only composer and does not import them yet. `trellis` probes from outside the stack
 and does not patch a library. `drosera` is external faces, skills, hooks, and
 cookbooks, not seed's harness tooling. Systems are named for their function, never for
-a character. Each family name is an ordinary
+a character. Each system name is an ordinary
 botanical word that says what its system does, per
-[capillary's family.md](https://github.com/Vidoxlabs/capillary/blob/main/docs/family.md).
+[capillary's systems.md](https://github.com/Vidoxlabs/capillary/blob/main/docs/systems.md).
 A new public product earns its name the same way.
 
 ## Applying it in review
